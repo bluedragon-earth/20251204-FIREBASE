@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>교사 모니터링 - 마음이 피어나요</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="page-container">
+        <div class="page-content">
+          <div class="page-header">
+            <button class="back-btn" onclick="goBack()">← 돌아가기</button>
+            <h1>👨‍🏫 교사 모니터링</h1>
+            <p class="page-subtitle">학생들의 활동을 확인하고 관리해보세요</p>
+          </div>
+
+          <div class="teacher-controls">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="학생 이름이나 학번으로 검색..." />
+              <button class="search-btn" onclick="searchStudent()">🔍 검색</button>
+            </div>
+
+            <div class="filter-box">
+              <label>
+                <input type="checkbox" id="filterNew" checked />
+                새로운 제출 <span class="badge" id="newCount">0</span>
+              </label>
+              <label>
+                <input type="checkbox" id="filterAll" />
+                전체 보기
+              </label>
+            </div>
+          </div>
+
+          <div class="submissions-grid" id="submissionsGrid">
+            <div class="empty-state">
+              <p>📭 제출된 활동이 없습니다</p>
+              <p class="empty-hint">학생들이 활동을 제출하면 여기에 표시됩니다</p>
+            </div>
+          </div>
+
+          <div class="teacher-stats">
+            <h3>📈 통계</h3>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <p class="stat-label">총 학생 수</p>
+                <p class="stat-value" id="totalStudents">0</p>
+              </div>
+              <div class="stat-card">
+                <p class="stat-label">제출 완료</p>
+                <p class="stat-value" id="submittedCount">0</p>
+              </div>
+              <div class="stat-card">
+                <p class="stat-label">미제출</p>
+                <p class="stat-value" id="pendingCount">0</p>
+              </div>
+              <div class="stat-card">
+                <p class="stat-label">오늘의 감정 분포</p>
+                <p class="stat-value" id="emotionAvg">분석 중</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 학생 상세 보기 모달 -->
+    <div class="modal" id="studentModal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-header">
+          <h2 id="modalStudentName">학생 정보</h2>
+        </div>
+        <div class="modal-body">
+          <div class="modal-section">
+            <h3>💬 대화 내용</h3>
+            <div class="conversation-box" id="conversationBox">
+              <p>대화 내용을 불러오는 중...</p>
+            </div>
+          </div>
+          <div class="modal-section">
+            <h3>🎨 그림</h3>
+            <div class="drawing-box" id="drawingBox">
+              <p>그림을 불러오는 중...</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-feedback" onclick="giveFeedback()">💬 피드백 남기기</button>
+          <button class="btn-close" onclick="closeModal()">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function goBack() {
+        window.location.href = '/index.html';
+      }
+
+      function searchStudent() {
+        const searchInput = document.getElementById('searchInput').value;
+        console.log('검색:', searchInput);
+        alert('검색 기능이 구현될 예정입니다');
+      }
+
+      function viewStudent(studentId) {
+        document.getElementById('studentModal').style.display = 'flex';
+        document.getElementById('modalStudentName').textContent = '학생 ' + studentId + '의 활동';
+      }
+
+      function closeModal() {
+        document.getElementById('studentModal').style.display = 'none';
+      }
+
+      function giveFeedback() {
+        alert('피드백 기능이 구현될 예정입니다');
+      }
+
+      // 초기 통계 설정
+      document.addEventListener('DOMContentLoaded', function() {
+        // 테스트용 데이터
+        document.getElementById('totalStudents').textContent = '0';
+        document.getElementById('submittedCount').textContent = '0';
+        document.getElementById('pendingCount').textContent = '0';
+      });
+
+      // 모달 외부 클릭시 닫기
+      window.onclick = function(event) {
+        const modal = document.getElementById('studentModal');
+        if (event.target == modal) {
+          modal.style.display = 'none';
+        }
+      }
+    </script>
+  </body>
+</html>

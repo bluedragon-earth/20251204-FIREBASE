@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot & 그림 그리기 - 마음이 피어나요</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="chat-page-container">
+        <!-- Chatbot 섹션 -->
+        <div class="chat-section" id="chatSection">
+          <div class="chat-header">
+            <button class="back-btn" onclick="goBack()">← 돌아가기</button>
+            <h1>💬 오늘 하루 이야기</h1>
+            <p class="chat-subtitle">Chatbot과 오늘 하루를 나눠봅시다</p>
+          </div>
+
+          <div class="chat-container">
+            <div class="chat-messages" id="chatMessages"></div>
+          </div>
+
+          <div class="chat-input-section">
+            <p class="turn-counter">대화 턴: <span id="turnCount">0</span>/7</p>
+            <div class="input-wrapper">
+              <textarea 
+                id="userInput" 
+                placeholder="여기에 입력하고 엔터를 누르거나 전송 버튼을 클릭하세요..." 
+                rows="3"
+              ></textarea>
+              <button class="send-btn" onclick="sendMessage()">전송</button>
+            </div>
+            <button 
+              class="end-chat-btn" 
+              id="endChatBtn" 
+              onclick="endChat()"
+              style="display: none;"
+            >
+              ✅ Chatbot과의 대화 끝내기
+            </button>
+          </div>
+        </div>
+
+        <!-- 그림 그리기 섹션 (처음에는 숨김) -->
+        <div class="drawing-section" id="drawingSection" style="display: none;">
+          <div class="drawing-header">
+            <h1>🎨 오늘 하루를 그림으로 표현하세요</h1>
+            <p class="drawing-subtitle">당신의 마음을 그림으로 나타내보세요</p>
+          </div>
+
+          <div class="drawing-container">
+            <div class="drawing-toolbar">
+              <div class="tool-group">
+                <label>펜 크기:</label>
+                <input type="range" id="brushSize" min="1" max="20" value="3" />
+                <span id="brushSizeValue">3</span>px
+              </div>
+              <div class="tool-group">
+                <label>펜 색:</label>
+                <input type="color" id="brushColor" value="#000000" />
+              </div>
+              <button class="tool-btn clear-btn" onclick="clearCanvas()">🗑️ 초기화</button>
+              <button class="tool-btn undo-btn" onclick="undoDrawing()">↶ 실행 취소</button>
+            </div>
+
+            <canvas id="drawingCanvas" width="800" height="600"></canvas>
+
+            <div class="drawing-buttons">
+              <button class="action-btn submit-btn" onclick="submitDrawing()">
+                📤 제출하기
+              </button>
+              <button class="action-btn back-draw-btn" onclick="backToChat()">
+                ← 돌아가기
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initChat, sendMessage, endChat, startDrawing, clearCanvas, undoDrawing, submitDrawing, backToChat, goBack } from '/src/main.js';
+      
+      // 전역 함수 할당
+      window.sendMessage = sendMessage;
+      window.endChat = endChat;
+      window.clearCanvas = clearCanvas;
+      window.undoDrawing = undoDrawing;
+      window.submitDrawing = submitDrawing;
+      window.backToChat = backToChat;
+      window.goBack = goBack;
+
+      // 페이지 로드 시 초기화
+      document.addEventListener('DOMContentLoaded', initChat);
+
+      // 펜 크기 값 표시
+      const brushSizeInput = document.getElementById('brushSize');
+      const brushSizeValue = document.getElementById('brushSizeValue');
+      brushSizeInput.addEventListener('input', (e) => {
+        brushSizeValue.textContent = e.target.value;
+      });
+
+      // 엔터 키로 메시지 전송
+      document.getElementById('userInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+    </script>
+  </body>
+</html>
