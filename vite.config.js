@@ -10,6 +10,9 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: resolve(__dirname, 'index.html'),
+                student: resolve(__dirname, 'student.html'),
+                chat: resolve(__dirname, 'chat.html'),
+                teacherMonitor: resolve(__dirname, 'teacherMonitor.html'),
             },
         },
     },

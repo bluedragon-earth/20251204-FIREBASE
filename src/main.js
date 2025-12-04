@@ -421,7 +421,7 @@ export function submitDrawing() {
   console.log('제출된 활동 데이터:', activityData);
 
   // 메인 페이지로 이동
-  window.location.href = '/student.html';
+  window.location.href = './student.html';
 }
 
 /**
@@ -441,9 +441,9 @@ export function backToChat() {
 export function goBack() {
   if (chatState.isDrawingPhase) {
     if (confirm('지금까지의 작업이 저장되지 않습니다. 정말 돌아가시겠습니까?')) {
-      window.location.href = '/student.html';
+      window.location.href = './student.html';
     }
   } else {
-    window.location.href = '/student.html';
+    window.location.href = './student.html';
   }
 }
